@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<title>NEXORA AI - Video Transformation Studio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090b14;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #202438;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #9d83ff;
+}
+
+.tag {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 35px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #9d83ff;
+}
+
+.hero p {
+  color: #aaa;
+  line-height: 1.7;
+  max-width: 500px;
+  margin: auto;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #121625;
+  border: 1px solid #282d43;
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+.card h2 {
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #aaa;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.upload {
+  border: 2px dashed #55517b;
+  border-radius: 12px;
+  padding: 25px 12px;
+  text-align: center;
+  color: #aaa;
+  margin-bottom: 15px;
+}
+
+input[type=file] {
+  width: 100%;
+  color: white;
+  margin-top: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #7857ff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+.notice {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 35px 15px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">KHOTTON AI</div>
+  <div class="tag">AI STUDIO</div>
+</header>
+
+<section class="hero">
+  <h1>Transform Your <span>Videos</span></h1>
+  <p>
+    Explore a new world of video transformation.
+    Change faces and transform vehicles with AI.
+  </p>
+</section>
+
+<main class="container">
+
+  <section class="card">
+    <h2>👤 Face Transformation</h2>
+    <p>
+      Upload a video and an authorized reference
+      photo to prepare a realistic face transformation.
+    </p>
+
+    <div class="upload">
+      <strong>Upload video</strong>
+      <input type="file" accept="video/*">
+    </div>
+
+    <div class="upload">
+      <strong>Upload reference face photo</strong>
+      <input type="file" accept="image/*">
+    </div>
+
+    <button onclick="prepare('Face transformation')">
+      Prepare Face Transformation
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>🚘 Car Transformation</h2>
+    <p>
+      Prepare an old-car video for transformation
+      into a modern vehicle design.
+    </p>
+
+    <div class="upload">
+      <strong>Upload car video</strong>
+      <input type="file" accept="video/*">
+    </div>
+
+    <button onclick="prepare('Car transformation')">
+      Prepare Car Transformation
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>✨ About KHOTTON AI</h2>
+    <p>
+      KHOTTON AI is an AI video transformation
+      project designed to make creative video
+      editing easier and more accessible.
+    </p>
+    <div class="notice">
+      Video processing is not connected yet.
+      This is the first interface prototype.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  NEXORA AI © 2026<br>
+  Transform creativity into reality.
+</footer>
+
+<script>
+function prepare(type) {
+  alert(type + " upload interface is ready. AI processing will be connected in a later development stage.");
+}
+</script>
+
+</body>
+</html>
