@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#090b14">
 <title>NEXORA AI - Video Transformation Studio</title>
 
+<!-- Cloudflare Turnstile -->
+<script
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+  async defer>
+</script>
+
 <style>
 * {
   margin: 0;
@@ -29,10 +35,22 @@ header {
 }
 
 .logo {
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  color: #9d83ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+.logo img {
+  width: 190px;
+  max-width: 85%;
+  height: auto;
+  display: block;
+  filter:
+    drop-shadow(0 0 8px #694cff)
+    drop-shadow(0 0 18px #168cff);
+  animation: logoGlow 3s ease-in-out infinite alternate;
 }
 
 .tag {
@@ -114,6 +132,7 @@ button {
 
 button:disabled {
   opacity: .6;
+  cursor: not-allowed;
 }
 
 .notice {
@@ -123,11 +142,90 @@ button:disabled {
   line-height: 1.6;
 }
 
+#faceDescription {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 120px;
+  padding: 15px;
+  margin-top: 12px;
+  background: #111827;
+  color: #fff;
+  border: 1px solid #694cff;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: .3s ease;
+}
+
+#faceDescription::placeholder {
+  color: #9299aa;
+}
+
+#faceDescription:focus {
+  border-color: #a34dff;
+  box-shadow: 0 0 12px rgba(130, 75, 255, .35);
+}
+
+#engineStatus {
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #0c1020;
+  border: 1px solid #282d43;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.security-area {
+  margin: 18px 0;
+  padding: 15px;
+  background: #0c1020;
+  border: 1px solid #282d43;
+  border-radius: 12px;
+}
+
+.security-area p {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.turnstile-box {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
 footer {
   text-align: center;
   color: #777;
   padding: 35px 15px;
   font-size: 12px;
+}
+
+@keyframes logoGlow {
+  from {
+    filter:
+      drop-shadow(0 0 5px #694cff)
+      drop-shadow(0 0 10px #168cff);
+  }
+  to {
+    filter:
+      drop-shadow(0 0 15px #a34dff)
+      drop-shadow(0 0 28px #168cff);
+  }
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
 }
 </style>
 </head>
@@ -135,7 +233,9 @@ footer {
 <body>
 
 <header>
-  <div class="logo">KHOTTON AI</div>
+  <div class="logo">
+    <img src="nexora-logo.png" alt="NEXORA AI Logo">
+  </div>
   <div class="tag">AI STUDIO</div>
 </header>
 
@@ -149,6 +249,42 @@ footer {
 
 <main class="container">
 
+  <!-- ENGINE CONNECTION TEST -->
+  <section class="card">
+    <h2>⚙️ NEXORA AI Engine</h2>
+    <p>
+      Verify the security system and test the connection
+      between NEXORA AI and its backend.
+    </p>
+
+    <div class="security-area">
+      <p>Complete the security verification:</p>
+
+      <div class="turnstile-box">
+        <div
+          class="cf-turnstile"
+          data-sitekey="0x4AAAAAAGvI3TC_1aZKUUE3"
+          data-callback="onTurnstileSuccess"
+          data-expired-callback="onTurnstileExpired"
+          data-error-callback="onTurnstileError">
+        </div>
+      </div>
+    </div>
+
+    <button id="checkEngineButton" onclick="checkEngine()">
+      Check Engine Connection
+    </button>
+
+    <div id="engineStatus" aria-live="polite">
+      Waiting for security verification...
+    </div>
+
+    <div class="notice">
+      Connection testing does not generate videos or use Agnes credits.
+    </div>
+  </section>
+
+  <!-- FACE TRANSFORMATION -->
   <section class="card">
     <h2>👤 Face Transformation</h2>
     <p>
@@ -158,19 +294,40 @@ footer {
 
     <div class="upload">
       <strong>Upload video</strong>
-      <input type="file" accept="video/*">
+      <input type="file" id="faceVideo" accept="video/*">
+
+      <video id="faceVideoPreview" controls
+        style="display:none; width:100%; margin-top:12px;">
+      </video>
     </div>
 
     <div class="upload">
       <strong>Upload reference face photo</strong>
-      <input type="file" accept="image/*">
+      <input type="file" id="facePhoto" accept="image/*">
+
+      <img id="facePhotoPreview"
+        alt="Reference photo preview"
+        style="display:none; width:100%; max-width:250px; margin-top:12px;">
     </div>
 
-    <button onclick="prepare('Face transformation')">
+    <div class="upload">
+      <strong>Describe the transformation</strong>
+      <textarea id="faceDescription"
+        placeholder="Describe the changes you want..."
+        rows="4"></textarea>
+    </div>
+
+    <button onclick="prepareFace()">
       Prepare Face Transformation
     </button>
+
+    <div class="notice">
+      Use your own face or a reference photo belonging to someone
+      who has given permission. AI processing is not connected yet.
+    </div>
   </section>
 
+  <!-- CAR TRANSFORMATION -->
   <section class="card">
     <h2>🚘 Car Transformation</h2>
     <p>
@@ -180,25 +337,29 @@ footer {
 
     <div class="upload">
       <strong>Upload car video</strong>
-      <input type="file" accept="video/*">
+      <input type="file" id="carVideo" accept="video/*">
     </div>
 
     <button onclick="prepare('Car transformation')">
       Prepare Car Transformation
     </button>
+
+    <div class="notice">
+      AI video processing is not connected yet.
+    </div>
   </section>
 
+  <!-- ABOUT -->
   <section class="card">
-    <h2>✨ About KHOTTON AI</h2>
+    <h2>✨ About NEXORA AI</h2>
     <p>
-      KHOTTON AI is an AI video transformation
-      project designed to make creative video
-      editing easier and more accessible.
+      NEXORA AI is an AI-powered video transformation
+      studio designed to turn creative ideas into
+      realistic visual experiences.
+
+      Transform videos, explore new possibilities,
+      and bring your imagination to life.
     </p>
-    <div class="notice">
-      Video processing is not connected yet.
-      This is the first interface prototype.
-    </div>
   </section>
 
 </main>
@@ -210,13 +371,176 @@ footer {
   <span style="color:#9d83ff; font-weight:bold;">
     Created with passion by Al Raphy (KHOTTON)
   </span>
-  
-    </footer>
+</footer>
 
 <script>
-function prepare(type) {
-  alert(type + " upload interface is ready. AI processing will be connected in a later development stage.");
+
+// CLOUDFLARE WORKER ADDRESS
+const WORKER_URL =
+  "https://nexora-ai-engine.alraphy3.workers.dev/";
+
+// TURNSTILE TOKEN
+let turnstileToken = "";
+
+function onTurnstileSuccess(token) {
+  turnstileToken = token;
+
+  document.getElementById("engineStatus").textContent =
+    "Security verification successful. You can test the connection.";
 }
+
+function onTurnstileExpired() {
+  turnstileToken = "";
+
+  document.getElementById("engineStatus").textContent =
+    "Security verification expired. Please verify again.";
+}
+
+function onTurnstileError() {
+  turnstileToken = "";
+
+  document.getElementById("engineStatus").textContent =
+    "Security verification error. Please reload and try again.";
+}
+
+// TEST BACKEND WITHOUT GENERATING A VIDEO
+async function checkEngine() {
+  const status = document.getElementById("engineStatus");
+  const button = document.getElementById("checkEngineButton");
+
+  if (!turnstileToken) {
+    status.textContent =
+      "Please complete the security verification first.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Testing connection...";
+
+  status.textContent =
+    "Connecting securely to NEXORA AI backend...";
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        action: "check",
+        turnstileToken: turnstileToken
+      })
+    });
+
+    const data = await response.json();
+
+    if (response.ok && data.ok === true) {
+      status.textContent =
+        "SUCCESS: " + data.message +
+        " No video was generated.";
+
+    } else {
+      status.textContent =
+        "Connection test failed: " +
+        (data.error || "Unknown server response") +
+        ". Please check the Worker configuration.";
+    }
+
+  } catch (error) {
+    status.textContent =
+      "Connection error. Check your internet connection, " +
+      Worker_URL_message();
+  }
+
+  button.disabled = false;
+  button.textContent = "Check Engine Connection";
+
+  // A new verification is required for the next test.
+  turnstileToken = "";
+
+  if (window.turnstile) {
+    window.turnstile.reset();
+  }
+}
+
+function Worker_URL_message() {
+  return "and try again.";
+}
+
+// FACE VIDEO PREVIEW
+const faceVideo = document.getElementById("faceVideo");
+const facePhoto = document.getElementById("facePhoto");
+
+const videoPreview =
+  document.getElementById("faceVideoPreview");
+
+const photoPreview =
+  document.getElementById("facePhotoPreview");
+
+let videoURL = null;
+let photoURL = null;
+
+faceVideo.addEventListener("change", function () {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (videoURL) URL.revokeObjectURL(videoURL);
+
+  videoURL = URL.createObjectURL(file);
+  videoPreview.src = videoURL;
+  videoPreview.style.display = "block";
+});
+
+facePhoto.addEventListener("change", function () {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (photoURL) URL.revokeObjectURL(photoURL);
+
+  photoURL = URL.createObjectURL(file);
+  photoPreview.src = photoURL;
+  photoPreview.style.display = "block";
+});
+
+// FACE PREPARATION
+function prepareFace() {
+  const video = faceVideo.files[0];
+  const photo = facePhoto.files[0];
+
+  const description =
+    document.getElementById("faceDescription").value.trim();
+
+  if (!video || !photo || !description) {
+    alert(
+      "Please upload a video, upload a reference photo, " +
+      "and describe your transformation."
+    );
+    return;
+  }
+
+  alert(
+    "Your files and description are ready. " +
+    "AI processing is not connected yet."
+  );
+}
+
+// CAR PREPARATION
+function prepare(type) {
+  const carVideo = document.getElementById("carVideo");
+
+  if (!carVideo.files.length) {
+    alert("Please upload a car video first.");
+    return;
+  }
+
+  alert(
+    type +
+    " upload interface is ready. AI processing is not connected yet."
+  );
+}
+
 </script>
 
 </body>
